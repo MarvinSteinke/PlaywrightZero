@@ -4,7 +4,7 @@ import { BasePage } from "../basePage";
 
 
 
-export class Datepicker extends BasePage {
+export class DatepickerPage extends BasePage {
     readonly commonDatePickerHeader = this.page.getByText('Common Datepicker');
     readonly commonDatepickerInput = this.page.getByPlaceholder("Form Picker");
     constructor(page: Page) {

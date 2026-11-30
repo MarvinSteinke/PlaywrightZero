@@ -4,7 +4,7 @@ import { BasePage } from "../basePage";
 
 
 
-export class FormsLayout extends BasePage {
+export class FormsLayoutPage extends BasePage {
     readonly formsLayoutHeader = this.page.getByText('Using the Grid', { exact: true });
     readonly formsLayoutBasicFormHeader = this.page.getByText('Basic form', { exact: true })
     readonly formsLayoutFormWithoutLabelsHeader = this.page.getByText('Form without labels', { exact: true })

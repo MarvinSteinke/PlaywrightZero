@@ -153,7 +153,7 @@ export class NavigationPage extends BasePage {
 
     private get pageTitleLocators(): Record<string, Locator> {
         return {
-            [this.destinyOptions.FormLayouts]: this.pageManager.formsLayout.formsLayoutHeader,
+            [this.destinyOptions.FormLayouts]: this.pageManager.formsLayoutPage.formsLayoutHeader,
             [this.destinyOptions.Datepicker]: this.page.getByText('Common Datepicker', { exact: true }),
             [this.destinyOptions.Dialog]: this.page.getByText('Open Dialog', { exact: true }),//this.pageManager.dialog.pageTitle,
             [this.destinyOptions.Window]: this.page.getByText('Window Form', { exact: true }),//this.pageManager.window.pageTitle,

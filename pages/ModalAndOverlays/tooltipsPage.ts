@@ -13,7 +13,7 @@ type TooltipDirection = 'Right' | 'Left' | 'Bottom' | 'Top' | 'overlapping';
 
 // to be able to see tooltips in inspect you need to freeze the DOM, in win its F8 in mac command backslash
 
-export class Tooltips extends BasePage {
+export class TooltipsPage extends BasePage {
         readonly tooltipHeader = this.page.getByText("Tooltip With Icon")
     constructor(page: Page) {
         super(page);

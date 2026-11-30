@@ -7,9 +7,9 @@ test('Datepicker -Common Datepicker tests', async ({ pom }) => {
     const dayToPick = 5;
 
     await pom.navigationPage.navigateToDatepicker();
-    await pom.datepicker.usingCommonDatePicker(dayToPick.toString());
-    const expectedValue = await pom.datepicker.getChosenDayOfCurrentMonth(dayToPick);
-    await expect(pom.datepicker.commonDatepickerInput).toHaveValue(expectedValue);
+    await pom.datepickerPage.usingCommonDatePicker(dayToPick.toString());
+    const expectedValue = await pom.datepickerPage.getChosenDayOfCurrentMonth(dayToPick);
+    await expect(pom.datepickerPage.commonDatepickerInput).toHaveValue(expectedValue);
 
 });
 
@@ -18,9 +18,9 @@ test('Datepicker -Common Datepicker Next Month tests', async ({ pom }) => {
     const dayToPick = 5;
 
     await pom.navigationPage.navigateToDatepicker();
-    await pom.datepicker.usingCommonDatePickerWithNextMonth(dayToPick);
-    const expectedValue = await pom.datepicker.getChosenDayOfNextMonth(dayToPick);
-    await expect(pom.datepicker.commonDatepickerInput).toHaveValue(expectedValue);
+    await pom.datepickerPage.usingCommonDatePickerWithNextMonth(dayToPick);
+    const expectedValue = await pom.datepickerPage.getChosenDayOfNextMonth(dayToPick);
+    await expect(pom.datepickerPage.commonDatepickerInput).toHaveValue(expectedValue);
 
 });
 

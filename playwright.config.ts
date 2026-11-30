@@ -58,6 +58,7 @@ export default defineConfig({
       '**/*navigationtests.spec.ts',
       '**/*smartTableTests.spec.ts',
       '**/*tooltips.spec.ts',
+      '**/*dialog.spec.ts',
     ],
       use: { ...devices['Desktop Chrome'] },
     },

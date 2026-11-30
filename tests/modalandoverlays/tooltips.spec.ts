@@ -22,8 +22,8 @@ test.describe('Tooltip Placement Test tests', () => {
         test(`Tooltip Placement test for Button ${data.tooltipButton} `, async ({ pom }) => {
             await pom.navigationPage.navigateToDestiny("Tooltip");
             //await pom.tooltips.checkingTooltipTooltipPlacement(data.tooltipButton);
-            const expectedDirection = await pom.tooltips.checkingDirectionOfTooltip(data.tooltipButton);
-            await expect(pom.tooltips.tooltip).toHaveText(data.expectedTestData)
+            const expectedDirection = await pom.tooltipsPage.checkingDirectionOfTooltip(data.tooltipButton);
+            await expect(pom.tooltipsPage.tooltip).toHaveText(data.expectedTestData)
             await expect(expectedDirection).toBe(data.tooltipButton);
         });
     }

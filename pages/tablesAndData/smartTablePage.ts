@@ -4,7 +4,7 @@ import { BasePage } from "../basePage";
 
 
 
-export class SmartTable extends BasePage {
+export class SmartTablePage extends BasePage {
 
 
     constructor(page: Page) {
@@ -12,8 +12,12 @@ export class SmartTable extends BasePage {
     }
     readonly smartTableHeader = this.page.locator('nb-card-header').getByText('Smart Table');
     //readonly smartTableHeader= this.page.getByRole('heading', { name: 'Smart Table' }); -> this didnt work cause its a custom Header which has not the property set
-
-
+    // TODO Dialog test             
+    /*await this.page.on('dialog',async dialog =>{
+                expect(dialog.message()).toEqual('test');
+                await dialog.accept();
+            })
+*/
 
     async isLoaded(): Promise<boolean> { return await this.smartTableHeader.isVisible() }
 

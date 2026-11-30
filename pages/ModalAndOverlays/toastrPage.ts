@@ -4,7 +4,7 @@ import { BasePage } from "../basePage";
 
 
 
-export class Toastr extends BasePage {
+export class ToastrPage extends BasePage {
 
     readonly toastrHeader = this.page.getByText("Toaster configuration")
     constructor(page: Page) {

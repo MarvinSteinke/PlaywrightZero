@@ -18,9 +18,9 @@ test('Using the Grid Forms', async ({ pom }) => {
     const expectedNameLocator = await pom.navigationPage.getPageTitleLocator("Form Layouts");
     await expect(expectedNameLocator).toBeVisible();
     await expect(expectedNameLocator).toContainText("Using the Grid");
-    await pom.formsLayout.usingTheGridFormEnterData("testUser", "testPW");
-    const expectedUserLocator = pom.formsLayout.gridUserData;
-    const expectedRadioLocator = pom.formsLayout.gridRadioData;
+    await pom.formsLayoutPage.usingTheGridFormEnterData("testUser", "testPW");
+    const expectedUserLocator = pom.formsLayoutPage.gridUserData;
+    const expectedRadioLocator = pom.formsLayoutPage.gridRadioData;
     // For label check use toHaveValue not toHaveText
     await expect(expectedUserLocator).toHaveValue("testUser");
     await expect(expectedRadioLocator).toBeChecked();
@@ -28,20 +28,20 @@ test('Using the Grid Forms', async ({ pom }) => {
 
 test('Forms Layout Without Label Test', async ({pom}) => {
     await pom.navigationPage.navigateToFormsLayout();
-    await pom.formsLayout.usingFormsWithoutLabels("test1","test2","test3");
+    await pom.formsLayoutPage.usingFormsWithoutLabels("test1","test2","test3");
     // No real feedback on Button click but this class changes so we expect this.
-    await expect(pom.formsLayout.formsWithoutLabelAssert).toHaveClass(/ng-submitted/);
+    await expect(pom.formsLayoutPage.formsWithoutLabelAssert).toHaveClass(/ng-submitted/);
 })
 
 
 test('Block Form Test', async ({pom}) => {
     await pom.navigationPage.navigateToFormsLayout();
-    await pom.formsLayout.usingBlockFormEnterData("test1","test2","test3","test4");
+    await pom.formsLayoutPage.usingBlockFormEnterData("test1","test2","test3","test4");
 
-    await expect(pom.formsLayout.blockFormFirstNameLabel).toHaveValue("test1");
-     await expect(pom.formsLayout.blockFormLastNameLabel).toHaveValue("test2");
-      await expect(pom.formsLayout.blockFormEmailLabel).toHaveValue("test3");
-       await expect(pom.formsLayout.blockFormWebsiteLabel).toHaveValue("test4");
+    await expect(pom.formsLayoutPage.blockFormFirstNameLabel).toHaveValue("test1");
+     await expect(pom.formsLayoutPage.blockFormLastNameLabel).toHaveValue("test2");
+      await expect(pom.formsLayoutPage.blockFormEmailLabel).toHaveValue("test3");
+       await expect(pom.formsLayoutPage.blockFormWebsiteLabel).toHaveValue("test4");
     // No real feedback on Button click but this class changes so we expect this.
     //await expect(pom.formsLayout.formsWithoutLabelAssert).toHaveClass(/ng-submitted/);
 })
