@@ -42,7 +42,7 @@ For Hover elements open inspect -> sources -> hover over element -> F8 in windwo
 Info, if it has a Promise when you hover over it requires async + await
 Also this was more made as a library, some test might not execute but thats because i mainly wrote the syntax in here so i know how they are build
 */ 
-
+```text
 Get By Role
 Role	HTML element
 button	<button>, <input type="button">
@@ -77,11 +77,11 @@ generic	<div>, <span> without ARIA
 paragraph	<p>
 img	<img> with alt
 presentation / none	role="none"
-
+```
 
 
 understanding DOM
-
+```text
 Document
     <html>
         <head>
@@ -90,3 +90,5 @@ Document
 
 Beispiel
             <input _ngcontent-ryk-c194="" type="email" nbinput="" fullwidth="" id="inputEmail1" data-cy="inputEmail1" data-testid="inputEmail1" placeholder="Email" class="input-full-width size-medium status-basic shape-rectangle nb-transition">
+
+```

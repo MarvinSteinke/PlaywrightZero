@@ -104,13 +104,6 @@ export class SmartTable extends BasePage {
     }
 
 
-
-
-
-
-
-
-
     async getNumberOfRows(): Promise<number> {
         return await this.datatableRows.count();
     }
@@ -125,7 +118,7 @@ export class SmartTable extends BasePage {
         return this.datatableRows.filter({ has: this.page.getByRole('cell').nth(1).and(this.page.getByRole('cell', { name: id })) })
     }
 
-    // Currently best found way to find the Firstname because its the third row. If i found a better way will replace, smae for the others
+    // Currently best found way to find the Firstname because its the third row. If i found a better way will replace, same for the others
     //---------------------------------------------------------------------------
     async getFirstNameById(id: string): Promise<Locator> {
         const idRow = await this.getRowById(id);
