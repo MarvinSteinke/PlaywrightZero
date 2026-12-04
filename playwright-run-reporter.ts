@@ -1,5 +1,11 @@
+import { randomUUID } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
+import type { Reporter } from '@playwright/test/reporter';
+
+type PlaywrightRunReporterOptions = {
+  runDirectory: string;
+};
 
 function formatTimestamp(date: Date): string {
   const datePart = [
@@ -16,35 +22,29 @@ function formatTimestamp(date: Date): string {
   return `${datePart}_${timePart}`;
 }
 
-export function createPlaywrightRunDirectory(rootDirectory: string): string {
+export function getPlaywrightRunDirectory(rootDirectory: string): string {
   const runsDirectory = path.resolve(rootDirectory, 'Playwright-Runs');
+  return path.join(runsDirectory, `${formatTimestamp(new Date())}-${randomUUID()}`);
+}
+
+function createPlaywrightRunDirectory(runDirectory: string): void {
+  const runsDirectory = path.dirname(runDirectory);
 
   try {
     mkdirSync(runsDirectory, { recursive: true });
+    mkdirSync(runDirectory);
   } catch (error) {
-    process.stderr.write(`Could not create Playwright runs folder "${runsDirectory}": ${String(error)}\n`);
+    process.stderr.write(`Could not create Playwright run folder "${runDirectory}": ${String(error)}\n`);
     throw error;
   }
+}
 
-  const timestamp = formatTimestamp(new Date());
-  let destinationPath = path.join(runsDirectory, timestamp);
-  let suffix = 1;
+class PlaywrightRunReporter implements Reporter {
+  constructor(private readonly options: PlaywrightRunReporterOptions) {}
 
-  while (true) {
-    try {
-      mkdirSync(destinationPath);
-      return destinationPath;
-    } catch (error) {
-      if (error instanceof Error && 'code' in error && error.code === 'EEXIST') {
-        destinationPath = path.join(
-          runsDirectory,
-          `${timestamp}-${String(suffix).padStart(2, '0')}`,
-        );
-        suffix += 1;
-        continue;
-      }
-      process.stderr.write(`Could not create Playwright run folder "${destinationPath}": ${String(error)}\n`);
-      throw error;
-    }
+  onBegin(): void {
+    createPlaywrightRunDirectory(this.options.runDirectory);
   }
 }
+
+export default PlaywrightRunReporter;

@@ -1,8 +1,22 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig, devices, type ReporterDescription } from '@playwright/test';
 import path from 'node:path';
-import { createPlaywrightRunDirectory } from './playwright-run-reporter';
+import { getPlaywrightRunDirectory } from './playwright-run-reporter';
 
-const runDirectory = createPlaywrightRunDirectory(path.dirname(__filename));
+const runDirectoryEnvironmentVariable = 'PLAYWRIGHTZERO_RUN_DIRECTORY';
+const existingRunDirectory = process.env[runDirectoryEnvironmentVariable];
+const isWorkerProcess = process.env.TEST_WORKER_INDEX !== undefined;
+const runDirectory = isWorkerProcess && existingRunDirectory
+  ? path.resolve(existingRunDirectory)
+  : getPlaywrightRunDirectory(path.dirname(__filename));
+process.env[runDirectoryEnvironmentVariable] = runDirectory;
+const reporters: ReporterDescription[] = process.argv.includes('--list')
+  ? [['list']]
+  : [
+    ['list'],
+    ['./playwright-run-reporter.ts', { runDirectory }],
+    ['html', { outputFolder: path.join(runDirectory, 'html'), open: 'never' }],
+    ['json', { outputFile: path.join(runDirectory, 'report.json') }],
+  ];
 const pomTestMatch = [
   '**/*pomTests.spec.ts',
   '**/*datepickertests.spec.ts',
@@ -37,11 +51,7 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : 1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters. */
-  reporter: [
-    ['list'],
-    ['html', { outputFolder: path.join(runDirectory, 'html'), open: 'never' }],
-    ['json', { outputFile: path.join(runDirectory, 'report.json') }],
-  ],
+  reporter: reporters,
   /* Keep screenshots, traces, and other test artifacts with this run's reports. */
   outputDir: path.join(runDirectory, 'test-results'),
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
