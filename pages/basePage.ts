@@ -1,23 +1,23 @@
-import { Page, expect , test} from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 
-export interface IPage{
-    isLoaded(): Promise<boolean>;
+export interface IPage {
+    readonly loadedLocator: Locator;
 }
 
 
 export abstract class BasePage implements IPage {
     readonly page: Page;
-    constructor(  page: Page) { 
+    constructor(page: Page) {
         this.page = page;
     }
-    abstract isLoaded(): Promise<boolean>;
-    
-        async waitUntilLoaded(): Promise<void> {
-            const className = this.constructor.name;
-            // Wiederholt den Check ob die Seite geladen ist bis zum Timeout or True
-            await test.step(`Check if site ${className} is loaded`, async () => {
-        await expect.poll(() => this.isLoaded(),{message: `[${className}] Failed to load!`}).toBe(true);
-            });
+    abstract readonly loadedLocator: Locator;
+
+    async waitUntilLoaded(): Promise<void> {
+        const className = this.constructor.name;
+        await test.step(`Check if site ${className} is loaded`, async () => {
+            await expect(this.loadedLocator, `[${className}] Failed to load!`)
+                .toBeVisible({ timeout: 20_000 });
+        });
     }
 }

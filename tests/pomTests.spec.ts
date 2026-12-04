@@ -9,12 +9,7 @@ test('Fixture Test', async({testFix}) => {
 
 
 test('Using the Grid Forms', async ({ pom }) => {
-    await test.step(`Test if written in line`, async () => {
-        await pom.navigationPage.navigateToFormsLayout();
-    });
-
-    //await pom.getDashboardPage().testFunction();
-    await pom.navigationPage.navigateToFormsLayout();
+    await pom.navigationPage.openPage('/pages/forms/layouts', pom.formsLayoutPage.formsLayoutHeader);
     const expectedNameLocator = await pom.navigationPage.getPageTitleLocator("Form Layouts");
     await expect(expectedNameLocator).toBeVisible();
     await expect(expectedNameLocator).toContainText("Using the Grid");
@@ -27,7 +22,7 @@ test('Using the Grid Forms', async ({ pom }) => {
 })
 
 test('Forms Layout Without Label Test', async ({pom}) => {
-    await pom.navigationPage.navigateToFormsLayout();
+    await pom.navigationPage.openPage('/pages/forms/layouts', pom.formsLayoutPage.formsLayoutHeader);
     await pom.formsLayoutPage.usingFormsWithoutLabels("test1","test2","test3");
     // No real feedback on Button click but this class changes so we expect this.
     await expect(pom.formsLayoutPage.formsWithoutLabelAssert).toHaveClass(/ng-submitted/);
@@ -35,7 +30,7 @@ test('Forms Layout Without Label Test', async ({pom}) => {
 
 
 test('Block Form Test', async ({pom}) => {
-    await pom.navigationPage.navigateToFormsLayout();
+    await pom.navigationPage.openPage('/pages/forms/layouts', pom.formsLayoutPage.formsLayoutHeader);
     await pom.formsLayoutPage.usingBlockFormEnterData("test1","test2","test3","test4");
 
     await expect(pom.formsLayoutPage.blockFormFirstNameLabel).toHaveValue("test1");

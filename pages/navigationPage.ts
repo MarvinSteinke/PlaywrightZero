@@ -1,4 +1,4 @@
-import { Page, Locator, test } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from "./basePage";
 import { PageManager } from './pageManager';
 
@@ -8,6 +8,7 @@ type groupHeaderNames = "Forms" | "Modal & Overlays" | "Extra Components" | "Cha
 
 export class NavigationPage extends BasePage {
     readonly navigationHeader = this.page.locator('nb-sidebar.menu-sidebar');
+    readonly loadedLocator = this.navigationHeader;
     private readonly destinyOptions = {
         Datepicker: "Datepicker",
         FormLayouts: "Form Layouts",
@@ -28,13 +29,14 @@ export class NavigationPage extends BasePage {
         super(page);
     }
 
-    async isLoaded(): Promise<boolean> {
+    async openDashboard(): Promise<void> {
+        await this.page.goto('/pages/iot-dashboard', { waitUntil: 'domcontentloaded' });
+        await this.pageManager.dashboardPage.waitUntilLoaded();
+    }
 
-        //this.page.locator('a[title="IoT Dashboard"]');
-
-        return await this.navigationHeader.isVisible();
-
-        // The el is a element variable based on DashboardHeader for the Evaluate function to find the Attribute i want inside DashboardHeader
+    async openPage(path: string, pageTitle: Locator): Promise<void> {
+        await this.page.goto(path, { waitUntil: 'domcontentloaded' });
+        await expect(pageTitle).toBeVisible({ timeout: 15_000 });
     }
 
 
@@ -69,39 +71,18 @@ export class NavigationPage extends BasePage {
     async navigateToDestiny(destiny: string) {
         const groupHeader = await this.selectDestiny(destiny);
         await this.selectGroupHeader(groupHeader);
-        const formsLink = this.page.getByRole('link', { name: destiny })
-        await formsLink.click();
-    }
-    async navigateToDatepicker() {
-       // const formsLink = this.page.getByRole('link', { name: "Datepicker" })
-                await test.step(`Navigate to Forms - Datepicker`, async () => {
-        await this.selectGroupHeader("Forms");
-        const formsLink = this.page.getByRole('link', { name: this.destinyOptions.Datepicker })
-        await formsLink.click()
-                });
-    }
-    async navigateToFormsLayout() {
-         await test.step(`Navigate to Forms - Form Layout`, async () => {
-        await this.selectGroupHeader("Forms");
-        const formsLink = this.page.getByRole('link', { name: this.destinyOptions.FormLayouts })
-        await formsLink.click()
-                });
-    }
+        const destinationLink = this.page.getByRole('link', { name: destiny, exact: true });
+        const destinationHref = await destinationLink.getAttribute('href');
+        if (!destinationHref) {
+            throw new Error(`Could not find a destination URL for "${destiny}".`);
+        }
+        const destinationPath = new URL(destinationHref, this.page.url()).pathname;
 
-       async navigateToToastr() {
-         await test.step(`Navigate to Modal & Overlays - Toastr`, async () => {
-        await this.selectGroupHeader("Modal & Overlays");
-        const formsLink = this.page.getByRole('link', { name: this.destinyOptions.Toastr })
-        await formsLink.click()
-                });
-    }
-
-           async navigateToSmartTable() {
-         await test.step(`Navigate to Tables & Data - Smart Table`, async () => {
-        await this.selectGroupHeader("Tables & Data");
-        const formsLink = this.page.getByRole('link', { name: this.destinyOptions.SmartTable })
-        await formsLink.click()
-                });
+        await Promise.all([
+            this.page.waitForURL(url => url.pathname === destinationPath, { timeout: 15_000 }),
+            destinationLink.click(),
+        ]);
+        await expect(this.getPageTitleLocator(destiny)).toBeVisible({ timeout: 15_000 });
     }
 
 
@@ -116,6 +97,7 @@ export class NavigationPage extends BasePage {
             case this.destinyOptions.Popover: pickedDestiny = this.destinyParentOptions.ModalAndOverlays; break;
             case this.destinyOptions.Toastr: pickedDestiny = this.destinyParentOptions.ModalAndOverlays; break;
             case this.destinyOptions.Tooltip: pickedDestiny = this.destinyParentOptions.ModalAndOverlays; break;
+            case this.destinyOptions.SmartTable: pickedDestiny = "Tables & Data"; break;
             default: throw new Error(`Destiny ${destiny} is not defined in the selectDestiny function`);
         }
         return pickedDestiny as groupHeaderNames;
@@ -157,6 +139,10 @@ export class NavigationPage extends BasePage {
             [this.destinyOptions.Datepicker]: this.page.getByText('Common Datepicker', { exact: true }),
             [this.destinyOptions.Dialog]: this.page.getByText('Open Dialog', { exact: true }),//this.pageManager.dialog.pageTitle,
             [this.destinyOptions.Window]: this.page.getByText('Window Form', { exact: true }),//this.pageManager.window.pageTitle,
+            [this.destinyOptions.Popover]: this.page.getByText('Popover Position', { exact: true }),
+            [this.destinyOptions.Toastr]: this.pageManager.toastrPage.toastrHeader,
+            [this.destinyOptions.Tooltip]: this.pageManager.tooltipsPage.tooltipHeader,
+            [this.destinyOptions.SmartTable]: this.pageManager.smartTablePage.smartTableHeader,
         };
     }
 

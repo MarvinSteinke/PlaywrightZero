@@ -11,6 +11,7 @@ export class SmartTablePage extends BasePage {
         super(page);
     }
     readonly smartTableHeader = this.page.locator('nb-card-header').getByText('Smart Table');
+    readonly loadedLocator = this.smartTableHeader;
     //readonly smartTableHeader= this.page.getByRole('heading', { name: 'Smart Table' }); -> this didnt work cause its a custom Header which has not the property set
     // TODO Dialog test             
     /*await this.page.on('dialog',async dialog =>{
@@ -18,8 +19,6 @@ export class SmartTablePage extends BasePage {
                 await dialog.accept();
             })
 */
-
-    async isLoaded(): Promise<boolean> { return await this.smartTableHeader.isVisible() }
 
     readonly table = this.page.getByRole('table');
     readonly tableRowsWithHeader = this.table.getByRole('row');

@@ -5,6 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
+    "test:chrome": "playwright test --project=\"POM Tests - chrome\"",
+    "test:firefox": "playwright test --project=\"POM Tests - Firefox\"",
+    "test:webkit": "playwright test --project=\"POM Tests - WebKit\"",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "test:debug": "playwright test --debug",

@@ -14,13 +14,11 @@ export class DialogPage extends BasePage {
     readonly openDialogWithComponentTitleDialog =this.openDialogWithComponentDialog.getByText('This is a title passed to the dialog component',{ exact: true });
     readonly openDialogWithComponentTitleDialogButton =this.openDialogWithComponentDialog.getByRole('button',{ name:"Dismiss Dialog", exact: true });
     readonly openDialogWithComponentTitleDialogText = this.openDialogWithComponentDialog.locator('nb-card-body');
+    readonly loadedLocator = this.openDialogHeader;
 
     constructor(page: Page) {
         super(page);
     }
-
-    async isLoaded(): Promise<boolean> { return await this.openDialogHeader.isVisible() }
-
 
     /*// This Dropdown is different, the Option inside the dropdown are in another Container which makes the selection different used as a base function
     async selectingOptionFromToasterPositionDropdown(selectOption: string) {

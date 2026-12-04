@@ -6,6 +6,7 @@ import { BasePage } from "../basePage";
 
 export class FormsLayoutPage extends BasePage {
     readonly formsLayoutHeader = this.page.getByText('Using the Grid', { exact: true });
+    readonly loadedLocator = this.formsLayoutHeader;
     readonly formsLayoutBasicFormHeader = this.page.getByText('Basic form', { exact: true })
     readonly formsLayoutFormWithoutLabelsHeader = this.page.getByText('Form without labels', { exact: true })
     readonly formsLayoutBlockFormHeader = this.page.getByText('Block form', { exact: true })
@@ -14,8 +15,6 @@ export class FormsLayoutPage extends BasePage {
     constructor(page: Page) {
         super(page);
     }
-    async isLoaded(): Promise<boolean> { return await this.formsLayoutHeader.isVisible(); }
-
     // Info, validation not really possible because the buttons on this site (like sign in) dont do anything. This site is mainly to test locators and input fields
     async usingTheGridFormEnterData(userName: string, password: string) {
         await test.step(`Fill textfield under Using the Grid`, async () => {

@@ -7,6 +7,7 @@ import { BasePage } from "../basePage";
 export class ToastrPage extends BasePage {
 
     readonly toastrHeader = this.page.getByText("Toaster configuration")
+    readonly loadedLocator = this.toastrHeader;
     constructor(page: Page) {
         super(page);
     }
@@ -14,9 +15,6 @@ export class ToastrPage extends BasePage {
     readonly positionDropdownLabel = this.page.getByText("Position");
     readonly parentPositionDropdown = this.positionDropdownLabel.locator("..");
     readonly postitionDropdownButton = this.parentPositionDropdown.getByRole('button');
-
-
-    async isLoaded(): Promise<boolean> { return await this.toastrHeader.isVisible() }
 
 
     /*// This Dropdown is different, the Option inside the dropdown are in another Container which makes the selection different used as a base function

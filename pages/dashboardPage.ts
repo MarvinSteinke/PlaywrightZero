@@ -33,20 +33,12 @@ export class DashboardPage extends BasePage {
     // readonly rollerShades = this.page.locator('nb-card').filter({ has: this.page.getByText("Roller Shades", { exact: true }) });
     // readonly wirelessAudio = this.page.locator('nb-card').filter({ has: this.page.getByText("Wireless Audio", { exact: true }) });
     // readonly coffeMaker = this.page.locator('nb-card').filter({ has: this.page.getByText("Coffee Maker", { exact: true }) });
+    readonly loadedLocator = this.page.locator('ngx-dashboard');
     readonly temperatureContent = this.page.locator('nb-tab[tabtitle="Temperature"]');
     readonly humidityContent = this.page.locator('nb-tab[tabtitle="Humidity"]');
     readonly tempOrHumHeader = this.page.locator('ngx-temperature');
     readonly tempHeader = this.tempOrHumHeader.getByText('Temperature');
     readonly humHeader = this.tempOrHumHeader.getByText('Humidity');
-
-    async isLoaded(): Promise<boolean> {
-        const dashboardHeader = this.page.getByRole('link', { name: 'IoT Dashboard' });
-
-        return await dashboardHeader.isVisible()
-            && await dashboardHeader.evaluate(el => el.classList.contains('active'));
-        // The el is a element variable based on DashboardHeader for the Evaluate function to find the Attribute i want inside DashboardHeader
-    }
-
 
     //Test to check Circle Slider locator
 
@@ -149,9 +141,13 @@ export class DashboardPage extends BasePage {
     async moveMouseToBottomRight(area: Locator): Promise<void> {
 
         await test.step(`Moving Mouse to bottom left`, async () => {
+            await area.scrollIntoViewIfNeeded();
             const box = await area.boundingBox();
-            const x = box?.x + box?.width / 2;
-            const y = box?.y + box?.height / 2;
+            if (!box) {
+                throw new Error('Could not determine the slider bounding box.');
+            }
+            const x = box.x + box.width / 2;
+            const y = box.y + box.height / 2;
             await this.page.mouse.move(x, y);
             await this.page.mouse.down();
             await this.page.mouse.move(x + 100, y);

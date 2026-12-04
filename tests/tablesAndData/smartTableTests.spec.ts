@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixture';
 test('Smart Table - Filter Age and check row count', async ({ pom }) => {
 
-    await pom.navigationPage.navigateToSmartTable();
+    await pom.navigationPage.openPage('/pages/tables/smart-table', pom.smartTablePage.smartTableHeader);
 
     const expectedCount = 5; // An die tatsächliche Anzahl anpassen
 
@@ -15,7 +15,7 @@ test('Smart Table - Filter Age and check row count', async ({ pom }) => {
 
 test('Smart Table - Filter Age and validate Valencia record', async ({ pom }) => {
 
-    await pom.navigationPage.navigateToSmartTable();
+    await pom.navigationPage.openPage('/pages/tables/smart-table', pom.smartTablePage.smartTableHeader);
 
     // Filter by age 20
     await pom.smartTablePage.filterByAge('20');
@@ -30,7 +30,7 @@ test('Smart Table - Filter Age and validate Valencia record', async ({ pom }) =>
 
     // Verify that Valencia exists exactly once
     await expect(valenciaRow).toHaveCount(1);
-
+    
     // Verify the complete record
     await expect.soft(valenciaRow).toContainText('43');
     await expect.soft(valenciaRow).toContainText('Valencia');
@@ -40,10 +40,10 @@ test('Smart Table - Filter Age and validate Valencia record', async ({ pom }) =>
     await expect(valenciaRow).toContainText('20');
 
 });
-
+//TODO Exchange Newname with a TestData Object that comes from a JSON as Default and can be overwritten
 test('Smart Table - Edit Users First Name by ID', async ({ pom }) => {
 
-    await pom.navigationPage.navigateToSmartTable();
+    await pom.navigationPage.openPage('/pages/tables/smart-table', pom.smartTablePage.smartTableHeader);
 
     const userID = 10;
     const newName = "Greta";
@@ -59,7 +59,7 @@ test('Smart Table - Edit Users First Name by ID', async ({ pom }) => {
 });
 test('Smart Table - Edit Users Last Name by ID', async ({ pom }) => {
 
-    await pom.navigationPage.navigateToSmartTable();
+    await pom.navigationPage.openPage('/pages/tables/smart-table', pom.smartTablePage.smartTableHeader);
 
     const userID = 10;
     const newName = "Müller";
@@ -72,7 +72,7 @@ test('Smart Table - Edit Users Last Name by ID', async ({ pom }) => {
 });
 test('Smart Table - Edit Users Email by ID', async ({ pom }) => {
 
-    await pom.navigationPage.navigateToSmartTable();
+    await pom.navigationPage.openPage('/pages/tables/smart-table', pom.smartTablePage.smartTableHeader);
 
     const userID = 10;
     const newEmail = "Greta@gmx.de";
@@ -84,7 +84,7 @@ test('Smart Table - Edit Users Email by ID', async ({ pom }) => {
 });
 test('Smart Table - Edit Users Username by ID', async ({ pom }) => {
 
-    await pom.navigationPage.navigateToSmartTable();
+    await pom.navigationPage.openPage('/pages/tables/smart-table', pom.smartTablePage.smartTableHeader);
 
     const userID = 10;
     const newName = "Greta";
@@ -95,7 +95,7 @@ test('Smart Table - Edit Users Username by ID', async ({ pom }) => {
 });
 test('Smart Table - Edit User Age by ID', async ({ pom }) => {
 
-    await pom.navigationPage.navigateToSmartTable();
+    await pom.navigationPage.openPage('/pages/tables/smart-table', pom.smartTablePage.smartTableHeader);
 
     const userID = 10;
     const newAge = "55";
@@ -106,7 +106,7 @@ test('Smart Table - Edit User Age by ID', async ({ pom }) => {
 });
 test('Smart Table - Edit User Name by ID', async ({ pom }) => {
 
-    await pom.navigationPage.navigateToSmartTable();
+    await pom.navigationPage.openPage('/pages/tables/smart-table', pom.smartTablePage.smartTableHeader);
 
     const userID = 10;
     const newName = "Greta";

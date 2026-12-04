@@ -15,12 +15,11 @@ type TooltipDirection = 'Right' | 'Left' | 'Bottom' | 'Top' | 'overlapping';
 
 export class TooltipsPage extends BasePage {
         readonly tooltipHeader = this.page.getByText("Tooltip With Icon")
+        readonly loadedLocator = this.tooltipHeader;
     constructor(page: Page) {
         super(page);
     }
     readonly tooltip = this.page.getByRole('tooltip');
-
-    async isLoaded(): Promise<boolean> { return await this.tooltipHeader.isVisible() }
 
         async checkingTooltipTooltipPlacement(buttonName: string) {
         await this.waitUntilLoaded();

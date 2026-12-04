@@ -9,6 +9,10 @@ const testDataControllButton = [
      { navigateDestiny: 'Tooltip' },*/
 ] satisfies { controllButtonName: buttonName }[];
 
+test.beforeEach(async ({ pom }) => {
+    await pom.navigationPage.openDashboard();
+});
+
 
 
 

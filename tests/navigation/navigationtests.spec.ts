@@ -10,6 +10,10 @@ const testDataNavigate = [
 ];
 
 test.describe('Navigationbar tests', () => {
+    test.beforeEach(async ({ pom }) => {
+        await pom.navigationPage.openDashboard();
+    });
+
     for (const data of testDataNavigate) {
         test(`should navigate to ${data.navigateDestiny} %`, async ({ pom }) => {
 

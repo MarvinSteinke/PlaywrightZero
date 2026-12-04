@@ -20,7 +20,7 @@ const testDataTooltipPlacement = [
 test.describe('Tooltip Placement Test tests', () => {
     for (const data of testDataTooltipPlacement) {
         test(`Tooltip Placement test for Button ${data.tooltipButton} `, async ({ pom }) => {
-            await pom.navigationPage.navigateToDestiny("Tooltip");
+            await pom.navigationPage.openPage('/pages/modal-overlays/tooltip', pom.tooltipsPage.tooltipHeader);
             //await pom.tooltips.checkingTooltipTooltipPlacement(data.tooltipButton);
             const expectedDirection = await pom.tooltipsPage.checkingDirectionOfTooltip(data.tooltipButton);
             await expect(pom.tooltipsPage.tooltip).toHaveText(data.expectedTestData)

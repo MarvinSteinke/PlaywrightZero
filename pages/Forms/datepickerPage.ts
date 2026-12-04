@@ -6,12 +6,11 @@ import { BasePage } from "../basePage";
 
 export class DatepickerPage extends BasePage {
     readonly commonDatePickerHeader = this.page.getByText('Common Datepicker');
+    readonly loadedLocator = this.commonDatePickerHeader;
     readonly commonDatepickerInput = this.page.getByPlaceholder("Form Picker");
     constructor(page: Page) {
         super(page);
     }
-    async isLoaded(): Promise<boolean> { return await this.commonDatePickerHeader.isVisible(); }
-
     async usingCommonDatePicker(inputDay: string) {
 
         await test.step(`Using the common Datepicker with inputday ${inputDay}`, async () => {

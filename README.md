@@ -21,7 +21,10 @@ npx playwright install
 ## Tests ausführen
 
 ```bash
-npm test    
+npm test
+npm run test:chrome
+npm run test:firefox
+npm run test:webkit
 ```
 
 Weitere verfügbare Testbefehle:

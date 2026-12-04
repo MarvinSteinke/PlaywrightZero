@@ -1,7 +1,18 @@
 import { defineConfig, devices } from '@playwright/test';
 import path from 'node:path';
+import { createPlaywrightRunDirectory } from './playwright-run-reporter';
 
-const stagingDirectory = path.join('Playwright-Runs', '.pending');
+const runDirectory = createPlaywrightRunDirectory(path.dirname(__filename));
+const pomTestMatch = [
+  '**/*pomTests.spec.ts',
+  '**/*datepickertests.spec.ts',
+  '**/*modalAndOverlays.spec.ts',
+  '**/*dashboardtests.spec.ts',
+  '**/*navigationtests.spec.ts',
+  '**/*smartTableTests.spec.ts',
+  '**/*tooltips.spec.ts',
+  '**/*dialog.spec.ts',
+];
 
 /**
  * Read environment variables from file.
@@ -16,23 +27,23 @@ const stagingDirectory = path.join('Playwright-Runs', '.pending');
  */
 export default defineConfig({
   testDir: './tests',
+  testMatch: pomTestMatch,
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
+  retries: process.env.CI ? 2 : 1,
   /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters, custom reporter erstellt, uebergebe temp path an den Reporter */
+  workers: process.env.CI ? 1 : 1,
+  /* Reporter to use. See https://playwright.dev/docs/test-reporters. */
   reporter: [
     ['list'],
-    ['html', { outputFolder: path.join(stagingDirectory, 'html'), open: 'never' }],
-    ['json', { outputFile: path.join(stagingDirectory, 'report.json') }],
-    ['./playwright-run-reporter.ts', { stagingDirectory }],
+    ['html', { outputFolder: path.join(runDirectory, 'html'), open: 'never' }],
+    ['json', { outputFile: path.join(runDirectory, 'report.json') }],
   ],
   /* Keep screenshots, traces, and other test artifacts with this run's reports. */
-  outputDir: path.join(stagingDirectory, 'test-results'),
+  outputDir: path.join(runDirectory, 'test-results'),
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
@@ -50,17 +61,15 @@ export default defineConfig({
   projects: [
     {
       name: "POM Tests - chrome",
-      testMatch: [
-      '**/*pomTests.spec.ts',
-      '**/*datepickertests.spec.ts',
-      '**/*modalAndOverlays.spec.ts',
-      '**/*dashboardtests.spec.ts',
-      '**/*navigationtests.spec.ts',
-      '**/*smartTableTests.spec.ts',
-      '**/*tooltips.spec.ts',
-      '**/*dialog.spec.ts',
-    ],
       use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: "POM Tests - Firefox",
+      use: { ...devices['Desktop Firefox'] },
+    },
+    {
+      name: "POM Tests - WebKit",
+      use: { ...devices['Desktop Safari'] },
     },
     /*
     {
