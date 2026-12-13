@@ -39,6 +39,8 @@ export class DashboardPage extends BasePage {
     readonly tempOrHumHeader = this.page.locator('ngx-temperature');
     readonly tempHeader = this.tempOrHumHeader.getByText('Temperature');
     readonly humHeader = this.tempOrHumHeader.getByText('Humidity');
+    readonly loadingSpinnerFirstLoad = this.page.locator("#nb-global-spinner");
+
 
     //Test to check Circle Slider locator
 

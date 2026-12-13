@@ -1,4 +1,4 @@
-import { test as base } from '@playwright/test';
+import { test as base, expect } from '@playwright/test';
 import { PageManager } from './pages/pageManager';
 // testfix is a test to see how Fixture dependencies
 type myFixtures = {
@@ -19,6 +19,8 @@ export const test =base.extend<myFixtures>({
         });
 
         const pm = new PageManager(page);
+        await page.goto("/");
+        await expect(pm.dashboardPage.loadingSpinnerFirstLoad).toBeHidden();
         await use(pm);
 
         if (testInfo.status !== testInfo.expectedStatus) {
