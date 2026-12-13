@@ -1,4 +1,4 @@
-import { Page, Locator, test } from '@playwright/test';
+import { Page, test } from '@playwright/test';
 import { BasePage } from "../basePage";
 
 
